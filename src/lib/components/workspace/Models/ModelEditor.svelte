@@ -278,16 +278,14 @@
 			enableDescription = model?.meta?.description !== null;
 
 			if (model.base_model_id) {
-				const base_model = $models
+				const baseModel = $models
 					.filter((m) => !m?.preset && !(m?.arena ?? false))
 					.find((m) => [model.base_model_id, `${model.base_model_id}:latest`].includes(m.id));
 
-				console.log('base_model', base_model);
+				console.log('base_model', baseModel);
 
-				if (base_model) {
-					model.base_model_id = base_model.id;
-				} else {
-					model.base_model_id = null;
+				if (baseModel) {
+					model.base_model_id = baseModel.id;
 				}
 			}
 
@@ -617,8 +615,11 @@
 											<option value={null} class=" text-gray-900"
 												>{$i18n.t('Select a base model')}</option
 											>
-											{#each $models.filter((m) => (model ? m.id !== model.id : true) && !m?.preset && m?.owned_by !== 'arena' && !(m?.direct ?? false)) as model}
-												<option value={model.id} class=" text-gray-900">{model.name}</option>
+											{#each $models.filter((m) => (edit || !model ? true : m.id !== model.id) &&
+													!m?.preset &&
+													m?.owned_by !== 'arena' &&
+													!(m?.direct ?? false)) as baseModel}
+												<option value={baseModel.id} class=" text-gray-900">{baseModel.name}</option>
 											{/each}
 										</select>
 									</div>
